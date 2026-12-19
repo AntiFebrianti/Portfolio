@@ -1,39 +1,16 @@
-# Portfolio — Anti Febrianti
+# React + Vite
 
-React + Vite. Bahasa default English, bisa ganti ke Indonesia lewat tombol EN/ID.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Menjalankan
+Currently, two official plugins are available:
 
-```
-npm install
-npm run dev        # buka alamat yang tertulis di terminal
-npm run build      # hasil siap upload ada di folder dist/
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Mengubah isi (cukup edit folder src/data/)
+## React Compiler
 
-| File | Isi |
-|---|---|
-| `profileData.js` | Nama, foto, file CV, tanggal mulai kerja (untuk "8+ tahun") |
-| `heroData.js` | Kata besar, role yang bergantian, tagline |
-| `aboutData.js` | Paragraf tentang saya, fakta singkat, "What I Bring" |
-| `projectData.js` | Proyek SPK: angka, proses, screenshot, teknologi |
-| `experienceData.js` | Pengalaman kerja & pendidikan |
-| `skillsData.js` | Keahlian & tools |
-| `certificatesData.js` | Sertifikat (section otomatis tersembunyi kalau kosong) |
-| `contactData.js` | Email, LinkedIn, WhatsApp (kosong = tidak tampil) |
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-Setiap teks dua bahasa ditulis `{ en: "...", id: "..." }`.
+## Expanding the ESLint configuration
 
-### Menampilkan WhatsApp
-Di `contactData.js`, isi `value: "6285xxxxxxxxx"`. Kosongkan (`""`) untuk menyembunyikan.
-
-### Menambah sertifikat
-Taruh gambar di `public/assets/img/certificate/`, lalu tambah item di `certificatesData.js`
-(contoh formatnya ada di file tersebut). Lebih dari 6 → muncul tombol "Show All".
-
-### Naik jabatan / pindah kerja
-Lihat komentar di `experienceData.js`. Hanya satu jabatan boleh `end_date: ""`.
-
-## Mengubah warna
-Edit variabel di bagian atas `src/styles/base.css` (`--blue`, `--mustard`, `--cream`, dst).
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
