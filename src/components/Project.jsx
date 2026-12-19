@@ -38,7 +38,7 @@ function Lightbox({ shot, language, labels, onClose }) {
           </button>
         </div>
         <div className="lightbox-body">
-          <img src={shot.src} alt={t(shot, language)} />
+          <img src={shot.src} alt={t(shot, language)} width={shot.width} height={shot.height} />
         </div>
       </div>
     </div>
@@ -59,7 +59,7 @@ function ShotCard({ shot, i, language, labels, onOpen }) {
           </button>
         </div>
         <div className="browser-body">
-          <img src={shot.src} alt={t(shot, language)} loading="lazy" />
+          <img src={shot.src} alt={t(shot, language)} width={shot.width} height={shot.height} loading="lazy" />
         </div>
         <span className="scroll-hint">{t(labels.scroll, language)}</span>
       </div>
@@ -73,8 +73,8 @@ function Project({ language }) {
   const L = data.labels;
   const [activeId, setActiveId] = useState(data.list[0].id);
   const [zoom, setZoom] = useState(null);
-  const p = data.list.find((x) => x.id === activeId) || data.list[0];
-  const shots = p.screenshots.filter((s) => s.src);
+  const p = data.list.find((x) => x.id === activeId);
+  const shots = p ? p.screenshots.filter((s) => s.src) : [];
 
   return (
     <section id="project" className="project">
@@ -92,7 +92,7 @@ function Project({ language }) {
               role="tab"
               aria-selected={x.id === activeId}
               className={x.id === activeId ? "on" : ""}
-              onClick={() => setActiveId(x.id)}
+              onClick={() => setActiveId(x.id === activeId ? null : x.id)}
             >
               <span className="tab-num">0{i + 1}</span> {t(x.tabLabel, language)}
             </button>
@@ -100,9 +100,19 @@ function Project({ language }) {
         </div>
       )}
 
-      <div className="project-panel reveal">
-        {/* key: animasi masuk diulang setiap ganti tab/bahasa */}
+      {!p && <p className="project-pick reveal">{t(L.pick, language)}</p>}
+
+      {/* Panel hanya dirender saat ada proyek terpilih.
+          Sengaja TANPA class "reveal": class-nya tidak boleh berubah-ubah,
+          karena React akan menimpa class "is-visible" dan panel jadi transparan. */}
+      {p && (
+      <div className="project-panel">
+        {(
+        /* key: animasi masuk diulang setiap ganti tab/bahasa */
         <div className="panel-inner" key={p.id + language} role="tabpanel">
+          <button type="button" className="panel-close" onClick={() => setActiveId(null)} aria-label={t(L.close, language)}>
+            <FiX /> {t(L.close, language)}
+          </button>
           <span className="project-tag">{t(p.tag, language)}</span>
           <h3 className="project-title">{t(p.title, language)}</h3>
           <p className="project-meta">{t(p.meta, language)}</p>
@@ -162,7 +172,9 @@ function Project({ language }) {
             </div>
           )}
         </div>
+        )}
       </div>
+      )}
 
       {zoom && <Lightbox shot={zoom} language={language} labels={L} onClose={() => setZoom(null)} />}
     </section>

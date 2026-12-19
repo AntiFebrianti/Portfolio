@@ -10,7 +10,12 @@ import { FiDownload, FiArrowRight } from "react-icons/fi";
 function Sticker({ className, children }) {
   const ref = useRef(null);
   useDrag(ref);
-  return <div ref={ref} className={`sticker ${className}`}>{children}</div>;
+  const pos = className.replace("sticker-", "pos-");
+  return (
+    <div ref={ref} className={`sticker-drag ${pos}`}>
+      <div className={`sticker ${className}`}>{children}</div>
+    </div>
+  );
 }
 
 function yearsSince(ym) {

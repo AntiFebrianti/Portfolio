@@ -1,6 +1,7 @@
 // PROYEK — urutan di sini = urutan tab.
 // Setiap proyek: tag, title, meta, summary, stats, process, screenshots, tech, role, note (opsional).
 // Screenshot: taruh gambar di public/assets/img/project/, lalu isi "src". src kosong = disembunyikan.
+// width & height = ukuran asli gambar (piksel), supaya halaman tidak "melompat" saat gambar dimuat.
 
 export const projectsData = {
   label: { en: "Projects", id: "Proyek" },
@@ -13,7 +14,8 @@ export const projectsData = {
     role: { en: "My Role", id: "Peran Saya" },
     expand: { en: "Enlarge", id: "Perbesar" },
     close: { en: "Close", id: "Tutup" },
-    scroll: { en: "scroll inside ↕", id: "scroll di dalam ↕" }
+    scroll: { en: "scroll inside ↕", id: "scroll di dalam ↕" },
+    pick: { en: "Pick a project above to see the details 👆", id: "Pilih salah satu proyek di atas untuk melihat detailnya 👆" }
   },
 
   list: [
@@ -74,14 +76,14 @@ export const projectsData = {
       ],
       screenshots: [
         {
-          src: "/assets/img/project/spk-form.png",
+          src: "/assets/img/project/spk-form.png", width: 860, height: 897,
           en: "Symptom Input",
           id: "Input Gejala",
           captionEn: "Staff enter the complaint location, main and accompanying symptoms, plus five symptom parameters.",
           captionId: "Petugas mengisi lokasi keluhan, gejala utama dan penyerta, serta lima parameter gejala."
         },
         {
-          src: "/assets/img/project/spk-ranking.png",
+          src: "/assets/img/project/spk-ranking.png", width: 860, height: 1122,
           en: "SAW Ranking",
           id: "Ranking SAW",
           captionEn: "All 15 clinics are ranked by preference value (Vi); the top result is highlighted.",
@@ -152,37 +154,37 @@ export const projectsData = {
       // Screenshot memakai data DUMMY (bertanda [DEMO]) dari environment development
       screenshots: [
         {
-          src: "/assets/img/project/myfinaa-overview.jpg",
+          src: "/assets/img/project/myfinaa-overview.jpg", width: 1100, height: 1706,
           en: "Overview", id: "Ringkasan",
           captionEn: "Safe-to-spend today, items that need attention, our money together and trend charts.",
           captionId: "Batas aman belanja hari ini, hal yang perlu perhatian, uang kita berdua, dan grafik tren."
         },
         {
-          src: "/assets/img/project/myfinaa-transactions.jpg",
+          src: "/assets/img/project/myfinaa-transactions.jpg", width: 1100, height: 1078,
           en: "Income & Expense", id: "Pemasukan & Pengeluaran",
           captionEn: "Recurring items to confirm, split bills between us, and transactions in list or table view.",
           captionId: "Transaksi berulang untuk dikonfirmasi, split bill berdua, dan transaksi dalam tampilan list atau tabel."
         },
         {
-          src: "/assets/img/project/myfinaa-budget.jpg",
+          src: "/assets/img/project/myfinaa-budget.jpg", width: 1100, height: 2237,
           en: "Budget & Expense Cap", id: "Budget & Batas Belanja",
           captionEn: "Plan vs actual per period, how the expense cap is calculated, and budget vs actual by category.",
           captionId: "Rencana vs realisasi per periode, cara batas belanja dihitung, dan budget vs actual per kategori."
         },
         {
-          src: "/assets/img/project/myfinaa-installments.jpg",
+          src: "/assets/img/project/myfinaa-installments.jpg", width: 1100, height: 749,
           en: "Installments", id: "Cicilan",
           captionEn: "PayLater and loan contracts with their payment schedule and remaining debt.",
           captionId: "Kontrak PayLater dan pinjaman lengkap dengan jadwal bayar dan sisa utang."
         },
         {
-          src: "/assets/img/project/myfinaa-goals.jpg",
+          src: "/assets/img/project/myfinaa-goals.jpg", width: 1100, height: 889,
           en: "Savings Goals", id: "Tujuan Tabungan",
           captionEn: "Personal and joint goals with progress, monthly amount needed and the wallet where the money is kept.",
           captionId: "Tujuan tabungan pribadi dan bersama, lengkap dengan progres, setoran bulanan, dan dompet penyimpanannya."
         },
         {
-          src: "/assets/img/project/myfinaa-paylater.jpg",
+          src: "/assets/img/project/myfinaa-paylater.jpg", width: 1100, height: 2066,
           en: "PayLater Advisor", id: "PayLater Advisor",
           captionEn: "What-if check before taking a new installment: safe limit, interest and month-by-month impact.",
           captionId: "Simulasi sebelum mengambil cicilan baru: batas aman, bunga, dan dampaknya per bulan."
