@@ -116,8 +116,8 @@ export const projectsData = {
         id: "Proyek pribadi bersama partner · 2026 · dipakai setiap hari"
       },
       summary: {
-        en: "Our household finances used to live in Excel. Together with my partner we turned them into a web app for two users: shared pay-cycle periods, budgets, savings goals, split bills and installments — installable on our phones.",
-        id: "Keuangan rumah tangga kami awalnya dicatat di Excel. Bersama partner, kami mengubahnya menjadi aplikasi web untuk dua user: periode gajian bersama, budget, tujuan tabungan, split bill, dan cicilan — bisa di-install di HP."
+        en: "Our finances used to live in Excel. Together with my partner we turned them into a web app for two users: shared pay-cycle periods, budgets, savings goals, split bills and installments — installable on our phones.",
+        id: "Keuangan kami awalnya dicatat di Excel. Bersama partner, kami mengubahnya menjadi aplikasi web untuk dua user: periode gajian bersama, budget, tujuan tabungan, split bill, dan cicilan — bisa di-install di HP."
       },
       stats: [
         { value: 13, en: "feature modules", id: "modul fitur" },
