@@ -134,6 +134,7 @@
    karena elemen miring membuat teks screenshot buram di layar HP.
    Saat kursor diarahkan, kartu kembali lurus supaya teksnya tajam untuk dibaca. */
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+/* @media all { */
   .shot-card:nth-child(odd) .browser.mini { transform: rotate(-1.5deg); }
   .shot-card:nth-child(even) .browser.mini { transform: rotate(1.5deg); }
 }
@@ -169,7 +170,9 @@
   transition: transform .25s cubic-bezier(.34,1.56,.64,1);
 }
 .shot-btn:hover { transform: scale(1.15) rotate(-8deg); }
-.browser.mini .browser-body { height: 220px; overflow-y: auto; background: #d4b896; scrollbar-width: thin; }
+.browser.mini .browser-body { height: 220px; overflow-y: auto; background: #f1f5f9; scrollbar-width: thin; }
+/* Gambar yang lebih pendek dari kartu tetap memenuhi kartu (tidak ada ruang kosong di bawah) */
+.browser.mini .browser-body img { min-height: 100%; object-fit: cover; object-position: left top; }
 .browser-body img { width: 100%; height: auto; display: block; }
 .scroll-hint {
   position: absolute; right: 10px; bottom: 8px;
@@ -206,7 +209,7 @@
 }
 /* tanpa scale/rotate agar gambar tidak buram setelah animasi */
 @keyframes zoomIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.lightbox-body { overflow: auto; background: #d4b896; }
+.lightbox-body { overflow: auto; background: #f1f5f9; }
 .lightbox-body img { display: block; width: 100%; height: auto; max-width: none; }
 .lightbox-hint { display: none; }
 

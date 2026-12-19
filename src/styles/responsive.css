@@ -43,6 +43,8 @@
 }
 
 @media (max-width: 520px) {
+  /* screenshot proyek: lebih tinggi di HP supaya isinya lebih terbaca */
+  .browser.mini .browser-body { height: 340px; }
   .hero-word {
     font-size: 11vw; -webkit-text-stroke: 1.5px var(--navy); text-shadow: 3px 3px 0 var(--navy); }
   .hero-role { font-size: 16px; }
@@ -50,6 +52,8 @@
   .stats { gap: 12px; }
   .stat { padding: 16px; }
   .stat strong { font-size: 38px; }
-  .exp-head { flex-direction: column; }
+  /* HP: durasi pindah ke bawah lokasi supaya nama perusahaan tidak sempit */
+  .exp-head-right .exp-duration { display: none; }
+  .exp-duration-mobile { display: inline-block; justify-self: start; margin-top: 6px; }
   .marquee-item { font-size: 18px; }
 }
