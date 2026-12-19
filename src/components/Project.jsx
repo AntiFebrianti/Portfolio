@@ -37,6 +37,7 @@ function Lightbox({ shot, language, labels, onClose }) {
             <FiX />
           </button>
         </div>
+        <div className="lightbox-hint">{t(labels.pan, language)}</div>
         <div className="lightbox-body">
           <img src={shot.src} alt={t(shot, language)} width={shot.width} height={shot.height} />
         </div>

@@ -15,6 +15,7 @@ export const projectsData = {
     expand: { en: "Enlarge", id: "Perbesar" },
     close: { en: "Close", id: "Tutup" },
     scroll: { en: "scroll inside ↕", id: "scroll di dalam ↕" },
+    pan: { en: "Swipe ↔ ↕ to read", id: "Geser ↔ ↕ untuk membaca" },
     pick: { en: "Pick a project above to see the details 👆", id: "Pilih salah satu proyek di atas untuk melihat detailnya 👆" }
   },
 

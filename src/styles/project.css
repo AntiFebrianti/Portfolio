@@ -130,8 +130,13 @@
 .shots { margin-bottom: 40px; }
 .shot-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
 .shot-card { margin: 0; }
-.shot-card:nth-child(odd) .browser.mini { transform: rotate(-1deg); }
-.shot-card:nth-child(even) .browser.mini { transform: rotate(1deg); }
+/* Miring hanya di laptop/PC (layar lebar + kursor). Di HP & tablet tetap lurus,
+   karena elemen miring membuat teks screenshot buram di layar HP.
+   Saat kursor diarahkan, kartu kembali lurus supaya teksnya tajam untuk dibaca. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .shot-card:nth-child(odd) .browser.mini { transform: rotate(-1.5deg); }
+  .shot-card:nth-child(even) .browser.mini { transform: rotate(1.5deg); }
+}
 .browser {
   position: relative;
   border: 3px solid var(--navy);
@@ -141,7 +146,7 @@
   box-shadow: 6px 6px 0 var(--navy);
 }
 .browser.mini { transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; }
-.browser.mini:hover { transform: translateY(-5px) rotate(0deg); box-shadow: 9px 10px 0 var(--navy); }
+.shot-card .browser.mini:hover { transform: translateY(-5px) rotate(0deg); box-shadow: 9px 10px 0 var(--navy); }
 .browser-bar {
   display: flex; align-items: center; gap: 6px;
   padding: 8px 10px 8px 12px;
@@ -184,8 +189,7 @@
   position: fixed; inset: 0; z-index: 300;
   display: grid; place-items: center;
   padding: 4vh 4vw;
-  background: rgba(20, 26, 50, .78);
-  backdrop-filter: blur(4px);
+  background: rgba(20, 26, 50, .82);
   animation: fadeIn .25s ease;
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -200,8 +204,26 @@
   box-shadow: 10px 10px 0 var(--mustard), 10px 10px 0 3px var(--navy);
   animation: zoomIn .4s cubic-bezier(.34,1.56,.64,1);
 }
-@keyframes zoomIn { from { opacity: 0; transform: scale(.85) rotate(-2deg); } to { opacity: 1; transform: none; } }
-.lightbox-body { overflow-y: auto; background: #d4b896; }
+/* tanpa scale/rotate agar gambar tidak buram setelah animasi */
+@keyframes zoomIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.lightbox-body { overflow: auto; background: #d4b896; }
+.lightbox-body img { display: block; width: 100%; height: auto; max-width: none; }
+.lightbox-hint { display: none; }
+
+/* HP: gambar ditampilkan lebih lebar & bisa digeser ke segala arah supaya teksnya terbaca */
+@media (max-width: 700px) {
+  .lightbox { padding: 10px; }
+  .lightbox-card { max-height: 94vh; }
+  .lightbox-body img { width: 860px; }
+  .lightbox-hint {
+    display: block;
+    padding: 6px 12px;
+    background: var(--mustard);
+    color: var(--navy);
+    font-size: 12px; font-weight: 700;
+    text-align: center;
+  }
+}
 
 /* FOOTER PROYEK */
 .project-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-bottom: 22px; }
