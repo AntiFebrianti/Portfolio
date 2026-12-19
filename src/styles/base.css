@@ -1,0 +1,145 @@
+/* =========================
+   WARNA & FONT (ubah di sini)
+========================= */
+:root {
+  --cream: #f5ebd4;
+  --cream-2: #ecdcb8;
+  --paper: #fbf6ea;
+  --blue: #5468a6;
+  --blue-dark: #404f88;
+  --navy: #252f58;
+  --mustard: #e3b341;
+  --mustard-dark: #c99a2a;
+  --ink: #252f58;
+  --muted: #5f6478;
+  --radius: 26px;
+  --shadow: 6px 6px 0 var(--navy);
+  --font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --font-body: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; }
+::selection { background: var(--mustard); color: var(--navy); }
+
+.app { transition: opacity .18s ease; }
+.app.lang-fade { opacity: .25; }
+
+section { padding: 96px 6vw; position: relative; }
+
+.section-head { max-width: 760px; margin-bottom: 44px; }
+
+.section-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--paper);
+  border: 2px solid var(--navy);
+  padding: 4px 14px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+.section-label.light { background: var(--mustard); color: var(--navy); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.6vw, 52px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.section-title.light { color: var(--cream); }
+
+.sub-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: var(--navy);
+}
+.sub-title.light { color: var(--cream); }
+
+/* =========================
+   BUTTON & CHIP
+========================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  border: 2.5px solid var(--navy);
+  cursor: pointer;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+}
+.btn-primary { background: var(--mustard); color: var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+.btn-ghost { background: var(--paper); color: var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+.btn:hover { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 7px 7px 0 var(--navy); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--navy); }
+
+.chip {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 13.5px;
+  font-weight: 500;
+  background: var(--paper);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s;
+}
+.chip:hover { transform: translateY(-3px) rotate(-3deg); background: var(--mustard); }
+
+.center { display: flex; justify-content: center; margin-top: 32px; }
+
+/* =========================
+   ANIMASI SCROLL
+========================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity .7s ease var(--d, 0ms),
+    transform .7s cubic-bezier(.22,1,.36,1) var(--d, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* chip "pop" saat kartunya muncul */
+.chip-pop { opacity: 0; transform: scale(.6); }
+.is-visible .chip-pop {
+  animation: pop .5s cubic-bezier(.34,1.56,.64,1) var(--d, 0ms) forwards;
+}
+@keyframes pop { to { opacity: 1; transform: scale(1); } }
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(var(--r, -4deg)); }
+  50% { transform: rotate(calc(var(--r, -4deg) * -1)) translateY(-4px); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal, .chip-pop { opacity: 1 !important; transform: none !important; }
+}

@@ -1,0 +1,71 @@
+.contact > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.contact-card {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 48px;
+  align-items: center;
+  background: var(--paper);
+  border: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 52px;
+  box-shadow: 8px 8px 0 var(--blue), 8px 8px 0 3px var(--navy);
+}
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.4vw, 64px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.contact-text > p { font-size: 16.5px; color: var(--muted); max-width: 520px; margin-bottom: 26px; }
+
+.contact-links { display: grid; gap: 12px; margin-bottom: 26px; max-width: 460px; }
+.contact-link {
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none;
+  background: var(--cream);
+  border: 2.5px solid var(--navy);
+  border-radius: 18px;
+  padding: 12px 16px;
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s, background .2s;
+}
+.contact-link.is-visible:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--navy); background: var(--mustard); }
+.contact-icon {
+  display: grid; place-items: center;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--cream);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.type-whatsapp .contact-icon { background: #2f9e5b; }
+.contact-body { display: flex; flex-direction: column; min-width: 0; }
+.contact-body small { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.contact-body strong { font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; }
+.contact-arrow { margin-left: auto; font-size: 20px; transition: transform .25s; }
+.contact-link:hover .contact-arrow { transform: translate(3px, -3px); }
+
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 18px;
+  border: 2.5px solid var(--navy);
+  border-radius: 4px;
+  transform: rotate(4deg);
+  box-shadow: 5px 5px 0 var(--navy);
+  animation: float 5s ease-in-out infinite;
+}
+.polaroid.reveal { transform: rotate(4deg) translateY(28px); }
+.polaroid.reveal.is-visible { transform: rotate(4deg); }
+.polaroid img { aspect-ratio: 1 / 1.05; object-fit: cover; object-position: center 30%; width: 100%; }
+.polaroid figcaption { font-size: 13px; text-align: center; margin-top: 10px; color: var(--muted); font-style: italic; }
+
+.footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 26px 6vw;
+  background: var(--navy);
+  color: var(--cream);
+  font-size: 14px;
+}
+.footer a { text-decoration: none; color: var(--mustard); font-weight: 700; }

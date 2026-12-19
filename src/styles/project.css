@@ -1,0 +1,113 @@
+.project {
+  background: var(--blue);
+  color: var(--cream);
+  border-top: 3px solid var(--navy);
+  border-bottom: 3px solid var(--navy);
+}
+.project > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.project-meta { margin-top: 12px; font-weight: 700; color: var(--mustard); }
+.project-summary { margin-top: 10px; font-size: 17px; max-width: 680px; }
+
+/* ANGKA */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 64px; }
+.stat {
+  background: var(--cream);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 5px 5px 0 var(--navy);
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.stat.is-visible:hover { transform: translateY(-6px) rotate(-2deg); }
+.stat strong { display: block; font-family: var(--font-display); font-size: 48px; line-height: 1; color: var(--blue); }
+.stat span { font-weight: 500; font-size: 14px; }
+.stat:nth-child(2) { background: var(--mustard); }
+.stat:nth-child(2) strong { color: var(--navy); }
+
+/* PROSES */
+.process { margin-bottom: 64px; }
+.process-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  position: relative;
+}
+.process-list::before {
+  content: "";
+  position: absolute;
+  top: 25px; left: 26px; right: calc(20% - 10px);
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--mustard) 0 10px, transparent 10px 18px);
+}
+.process-step { position: relative; }
+.process-num {
+  position: relative;
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--mustard);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin-bottom: 14px;
+  transform: scale(0);
+  transition: transform .5s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0ms) + 150ms);
+}
+.process-step.is-visible .process-num { transform: scale(1); }
+.process-step:hover .process-num { animation: jelly .6s; }
+.process-step h4 { font-family: var(--font-display); font-size: 16px; text-transform: uppercase; margin-bottom: 6px; }
+.process-step p { font-size: 14px; opacity: .9; }
+
+/* SCREENSHOT */
+.shots { margin-bottom: 48px; }
+.shot-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.shot-tabs button {
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 2.5px solid var(--navy);
+  background: var(--cream);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s;
+}
+.shot-tabs button:hover { transform: translateY(-2px); }
+.shot-tabs button.on { background: var(--mustard); box-shadow: 3px 3px 0 var(--navy); }
+
+.browser {
+  border: 3px solid var(--navy);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--cream);
+  box-shadow: 8px 8px 0 var(--navy);
+}
+.browser-bar {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 14px;
+  background: var(--navy);
+}
+.browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--mustard); }
+.browser-bar i:nth-child(2) { background: var(--cream); }
+.browser-bar i:nth-child(3) { background: #8fa3dd; }
+.browser-bar span { margin-left: 10px; font-size: 12px; color: var(--cream); opacity: .7; }
+.browser-body { max-height: 520px; overflow-y: auto; background: #d4b896; }
+.browser-body img { width: 100%; animation: shotIn .5s ease; }
+@keyframes shotIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+.shot-caption { margin-top: 14px; font-size: 14.5px; opacity: .9; }
+
+/* FOOTER PROYEK */
+.project-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.tech { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tech-label { font-weight: 700; margin-right: 6px; color: var(--mustard); }
+.note {
+  display: flex; gap: 12px;
+  background: var(--navy);
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-size: 14px;
+}
+.note svg { flex-shrink: 0; font-size: 20px; color: var(--mustard); margin-top: 2px; }
