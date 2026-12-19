@@ -8,6 +8,7 @@ import Skills from "./components/Skills";
 import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ScrollExtras from "./components/ScrollExtras";
 import { useReveal } from "./hooks/useReveal";
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
 
   return (
     <div className={`app ${fading ? "lang-fade" : ""}`}>
+      <ScrollExtras language={language} />
       <Navbar language={language} setLanguage={changeLanguage} />
       <main>
         <Hero language={language} />

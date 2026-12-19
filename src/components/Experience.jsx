@@ -1,5 +1,6 @@
 import { experienceData } from "../data/experienceData";
 import { t } from "../utils/i18n";
+import Wave from "./Wave";
 import {
   formatDate,
   calculateJobDuration,
@@ -23,7 +24,7 @@ function Experience({ language }) {
     <section id="experience" className="experience">
       <div className="section-head">
         <div className="section-label reveal">{t(data.label, language)}</div>
-        <h2 className="section-title reveal">{t(data.title, language)}</h2>
+        <h2 className="section-title reveal"><Wave text={t(data.title, language)} /></h2>
       </div>
 
       <div className="exp-grid">

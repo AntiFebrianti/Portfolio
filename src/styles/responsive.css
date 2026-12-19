@@ -37,6 +37,7 @@
   .focus-card { padding: 28px 24px; }
 
   .exp-grid, .project-foot, .skill-grid { grid-template-columns: 1fr; }
+  .project-panel { padding: 22px 18px; }
   .edu { position: static; }
   .polaroid { max-width: 300px; margin: 0 auto; }
 }

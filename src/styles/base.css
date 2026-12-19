@@ -128,9 +128,15 @@ section { padding: 96px 6vw; position: relative; }
 }
 @keyframes pop { to { opacity: 1; transform: scale(1); } }
 
+/* Variabel yang bisa dianimasikan (dipakai stiker drag & efek miring) */
+@property --dx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --dy { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tx { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --ty { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
 @keyframes wobble {
-  0%, 100% { transform: rotate(var(--r, -4deg)); }
-  50% { transform: rotate(calc(var(--r, -4deg) * -1)) translateY(-4px); }
+  0%, 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r, -4deg)); }
+  50% { transform: translate(var(--dx), calc(var(--dy) - 4px)) rotate(calc(var(--r, -4deg) * -1)); }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float { 50% { transform: translateY(-14px); } }
@@ -142,4 +148,53 @@ section { padding: 96px 6vw; position: relative; }
     transition-duration: .01ms !important;
   }
   .reveal, .chip-pop { opacity: 1 !important; transform: none !important; }
+}
+
+/* =========================
+   ANIMASI LUCU
+========================= */
+
+/* Judul: huruf melompat bergelombang saat disentuh kursor */
+.wave-word { display: inline-block; white-space: nowrap; }
+.wave-text .wave-word > span { display: inline-block; transition: transform .25s ease; }
+.wave-text:hover .wave-word > span { animation: hop .55s ease calc(var(--i) * 35ms); }
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-.28em) rotate(-4deg); }
+  70% { transform: translateY(.04em); }
+}
+
+/* Garis progres scroll di paling atas */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 4px;
+  background: linear-gradient(90deg, var(--mustard), var(--blue));
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Tombol roket kembali ke atas */
+.to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 150;
+  display: grid; place-items: center;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 2.5px solid var(--navy);
+  background: var(--mustard);
+  box-shadow: 3px 3px 0 var(--navy);
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0; transform: translateY(30px) scale(.6);
+  pointer-events: none;
+  transition: opacity .3s, transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover span { display: inline-block; animation: rocketShake .4s ease infinite; }
+.to-top.launch span { display: inline-block; animation: rocketLaunch 1s ease-in forwards; }
+@keyframes rocketShake { 25% { transform: translate(-1px, 1px) rotate(-6deg); } 75% { transform: translate(1px, -1px) rotate(6deg); } }
+@keyframes rocketLaunch {
+  0% { transform: translateY(0) rotate(-45deg); }
+  30% { transform: translateY(4px) rotate(-45deg); }
+  100% { transform: translateY(-120vh) rotate(-45deg); }
 }

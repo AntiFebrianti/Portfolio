@@ -22,8 +22,11 @@
   transform: rotate(-3deg);
   transition: transform .4s cubic-bezier(.34,1.56,.64,1);
 }
-.about-photo.is-visible { transform: rotate(-3deg); }
-.about-photo:hover { transform: rotate(1deg) scale(1.03); }
+.about-photo.is-visible {
+  transform: perspective(700px) rotate(-3deg) rotateX(var(--tx)) rotateY(var(--ty));
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), --tx .5s ease, --ty .5s ease;
+}
+.about-photo.is-visible:hover { transform: perspective(700px) rotate(1deg) scale(1.03) rotateX(var(--tx)) rotateY(var(--ty)); }
 .about-photo img { aspect-ratio: 1 / 1.05; object-fit: cover; border-radius: 3px; width: 100%; }
 .tape {
   position: absolute;

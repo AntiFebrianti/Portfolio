@@ -1,15 +1,20 @@
 import { aboutData } from "../data/aboutData";
 import { profileData } from "../data/profileData";
 import { t } from "../utils/i18n";
+import { useRef } from "react";
 import Icon from "./Icon";
+import Wave from "./Wave";
+import { useTilt } from "../hooks/useTilt";
 
 function About({ language }) {
   const data = aboutData;
+  const photoRef = useRef(null);
+  useTilt(photoRef, 14);
 
   return (
     <section id="about" className="about">
       <div className="about-card">
-        <div className="about-photo reveal">
+        <div className="about-photo reveal" ref={photoRef}>
           <div className="tape" />
           <img src={profileData.photos.about} alt={profileData.name} loading="lazy" />
         </div>
@@ -17,7 +22,7 @@ function About({ language }) {
         <div className="about-text">
           <div className="section-label reveal">{t(data.label, language)}</div>
           <h2 className="about-title reveal">
-            {t(data.title, language)} <span className="wave">👋</span>
+            <Wave text={t(data.title, language)} /> <span className="wave">👋</span>
           </h2>
 
           {data.paragraphs.map((p, i) => (

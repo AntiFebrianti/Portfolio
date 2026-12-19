@@ -1,8 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTilt } from "../hooks/useTilt";
+import { useDrag } from "../hooks/useDrag";
 import { heroData } from "../data/heroData";
 import { profileData } from "../data/profileData";
 import { t } from "../utils/i18n";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
+
+// Stiker yang bisa ditarik lalu memantul kembali
+function Sticker({ className, children }) {
+  const ref = useRef(null);
+  useDrag(ref);
+  return <div ref={ref} className={`sticker ${className}`}>{children}</div>;
+}
 
 function yearsSince(ym) {
   const [y, m] = ym.split("-").map(Number);
@@ -15,6 +24,8 @@ function Hero({ language }) {
   const [roleIndex, setRoleIndex] = useState(0);
   const years = yearsSince(profileData.careerStart);
   const word = t(data.bigWord, language);
+  const archRef = useRef(null);
+  useTilt(archRef, 12);
 
   // Ganti role tiap 2,4 detik
   useEffect(() => {
@@ -58,28 +69,35 @@ function Hero({ language }) {
           </p>
 
           <div className="hero-buttons reveal" style={{ "--d": "500ms" }}>
-            <a href={profileData.cv} className="btn btn-primary" download>
-              <FiDownload /> {t(data.buttons.cv, language)}
-            </a>
-            <a href="#contact" className="btn btn-ghost">
-              {t(data.buttons.contact, language)} <FiArrowRight />
+            {profileData.cv ? (
+              <a href={profileData.cv} className="btn btn-primary" download>
+                <FiDownload /> {t(data.buttons.cv, language)}
+              </a>
+            ) : (
+              <a href="#contact" className="btn btn-primary">
+                {t(data.buttons.contact, language)} <FiArrowRight />
+              </a>
+            )}
+            <a href={profileData.cv ? "#contact" : "#project"} className="btn btn-ghost">
+              {profileData.cv ? t(data.buttons.contact, language) : t(data.buttons.project, language)} <FiArrowRight />
             </a>
           </div>
         </div>
 
         <div className="hero-visual reveal" style={{ "--d": "200ms" }}>
-          <div className="hero-arch">
+          <div className="hero-arch" ref={archRef}>
             <img src={profileData.photos.hero} alt={profileData.name} />
           </div>
 
-          <div className="sticker sticker-years">
+          <Sticker className="sticker-years">
             <strong>{years}+</strong>
             <span>{t(data.stickers.experience, language)}</span>
-          </div>
-          <div className="sticker sticker-degree">{t(data.stickers.degree, language)}</div>
-          <div className="sticker sticker-open">
+          </Sticker>
+          <Sticker className="sticker-degree">{t(data.stickers.degree, language)}</Sticker>
+          <Sticker className="sticker-open">
             <span className="pulse" /> {t(data.stickers.open, language)}
-          </div>
+          </Sticker>
+          <span className="drag-hint" aria-hidden="true">{t(data.stickers.dragHint, language)}</span>
         </div>
       </div>
 

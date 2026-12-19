@@ -4,7 +4,10 @@ export const profileData = {
   shortName: "Anti",
   initials: "AF",
   location: "East Jakarta, Indonesia",
-  cv: "/assets/file/CV_AntiFebrianti.pdf",
+  // CV: kosongkan ("") untuk menyembunyikan semua tombol CV.
+  // Jika ingin ditampilkan lagi: taruh file di public/assets/file/ lalu isi path-nya,
+  // contoh: cv: "/assets/file/CV_AntiFebrianti.pdf"
+  cv: "",
 
   photos: {
     hero: "/assets/img/profile/anti-formal.jpg",

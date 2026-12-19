@@ -17,3 +17,6 @@
 .tone-cream { background: var(--paper); }
 .tone-navy { background: var(--navy); color: var(--cream); }
 .tone-navy .chip, .tone-blue .chip { border-color: var(--cream); }
+
+/* setelah kartu pernah di-hover, animasi masuk dimatikan supaya animasi susun-ulang bisa jalan */
+.skill-card.ready .chip-pop { animation: none; opacity: 1; transform: none; }
