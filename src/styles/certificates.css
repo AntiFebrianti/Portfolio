@@ -21,3 +21,43 @@
 .cert-card h4 { font-size: 15px; line-height: 1.35; }
 .cert-card p { font-size: 13px; color: var(--muted); }
 .cert-date { font-size: 12px; color: var(--muted); }
+
+/* Kartu yang muncul setelah klik Prev/Next/Show All */
+.cert-card.cert-pop { animation: certPop .5s cubic-bezier(.34,1.56,.64,1) both; animation-delay: var(--d, 0ms); }
+@keyframes certPop { from { opacity: 0; transform: translateY(16px) scale(.95) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+
+/* Navigasi: Prev / titik halaman / Next + Show All */
+.cert-nav { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 28px; }
+.cert-pager { display: flex; align-items: center; gap: 12px; }
+.pager-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 3px solid var(--navy); background: var(--mustard); color: var(--navy);
+  font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--navy);
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+}
+.pager-btn:hover { transform: translate(-2px, -2px) rotate(-6deg); box-shadow: 5px 5px 0 var(--navy); }
+.pager-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--navy); }
+.pager-dots { display: flex; gap: 6px; }
+.pager-dot {
+  width: 10px; height: 10px; padding: 0; cursor: pointer;
+  border: 2px solid var(--navy); border-radius: 99px; background: var(--paper);
+  transition: width .3s cubic-bezier(.34,1.56,.64,1), background .3s;
+}
+.pager-dot.active { width: 26px; background: var(--blue); }
+.pager-count { font-size: 13px; font-weight: 700; color: var(--navy); min-width: 40px; text-align: center; }
+.pager-btn:focus-visible, .pager-dot:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* HP: sertifikat 2 kolom kiri-kanan */
+@media (max-width: 600px) {
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cert-card { padding: 8px; border-width: 2.5px; border-radius: 16px; }
+  .cert-img { border-radius: 10px; margin-bottom: 8px; }
+  .cert-img img { height: 96px; }
+  .cert-card h4 { font-size: 13px; }
+  .cert-card p { font-size: 11.5px; }
+  .cert-date { font-size: 11px; }
+  .cert-expired { font-size: 9.5px; padding: 2px 6px; top: 5px; left: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .cert-card.cert-pop { animation: none; } }
